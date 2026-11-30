@@ -1,5 +1,7 @@
 import { loadDotenv } from "./utils/env";
+import { announceReplacement } from "./utils/replacement-notice";
 loadDotenv();
+announceReplacement();
 
 import { InteractiveCommand } from "interactive-commander";
 import figlet from "figlet";

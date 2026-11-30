@@ -3,6 +3,7 @@ import figlet from "figlet";
 import { vice } from "gradient-string";
 import readline from "readline";
 import { colors } from "../constants";
+import { renderReplacementNotice } from "./replacement-notice";
 import fs from "fs"; // <-- ADD THIS IMPORT
 
 function isCI(): boolean {
@@ -11,6 +12,9 @@ function isCI(): boolean {
 
 export async function renderClear() {
   process.stdout.write("\x1b[2J\x1b[H");
+  if (process.stdout.isTTY && process.stderr.isTTY) {
+    renderReplacementNotice();
+  }
 }
 
 export async function renderSpacer() {
