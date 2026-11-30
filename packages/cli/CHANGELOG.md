@@ -1,5 +1,11 @@
 # lingo.dev
 
+## 0.138.13
+
+### Patch Changes
+
+- [#2272](https://github.com/lingodotdev/lingo.dev/pull/2272) [`d5bc0b0`](https://github.com/lingodotdev/lingo.dev/commit/d5bc0b0190990161d41206c898f817c7d52d5916) Thanks [@cherkanovart](https://github.com/cherkanovart)! - Print a notice on every run that `lingo.dev` is replaced by `@lingo.dev/cli`, that support for this package ends at the end of 2026, and how to migrate (`npx @lingo.dev/cli migrate` and https://lingo.dev/docs/devtools/cli/migration). The notice goes to stderr, so machine-readable stdout stays clean. Under GitHub Actions it is also added as a warning annotation, so it shows in pull request checks.
+
 ## 0.138.12
 
 ### Patch Changes
