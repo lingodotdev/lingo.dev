@@ -1,5 +1,12 @@
 # @compiler/demo-next
 
+## 0.1.43
+
+### Patch Changes
+
+- Updated dependencies [[`89c9ad9`](https://github.com/lingodotdev/lingo.dev/commit/89c9ad973621e2d64f0d022a86edcff098211eb5)]:
+  - @lingo.dev/compiler@0.4.16
+
 ## 0.1.42
 
 ### Patch Changes
