@@ -178,7 +178,7 @@
     "node-machine-id": "1.1.12",
     "posthog-node": "5.14.0",
     "lmdb": "3.2.6",
-    "ws": "8.21.0"
+    "ws": "8.23.1"
   },
   "peerDependencies": {
     "next": "^15.0.0 || ^16.0.4",
