@@ -1,5 +1,11 @@
 # lingo.dev
 
+## 0.138.14
+
+### Patch Changes
+
+- [#2277](https://github.com/lingodotdev/lingo.dev/pull/2277) [`89c9ad9`](https://github.com/lingodotdev/lingo.dev/commit/89c9ad973621e2d64f0d022a86edcff098211eb5) Thanks [@qtrgq](https://github.com/qtrgq)! - Update glob, minimatch, ws, cross-spawn and terser to fix GHSA-cf2h-pxjq-68xw, GHSA-qxr8-q827-836c, GHSA-c859-jr93-m5j4, GHSA-37g9-w4hg-h9qr, GHSA-ghv9-86vm-4v8m and GHSA-6jpm-p5cq-9q44.
+
 ## 0.138.13
 
 ### Patch Changes
