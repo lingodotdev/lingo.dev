@@ -15,7 +15,7 @@ overrides:
   effect: ">=3.20.0 <4"
   fast-uri: ">=3.1.9 <4"
   defu: ">=6.1.5 <7"
-  ws: ">=8.21.0 <9"
+  ws: ">=8.23.1 <9"
   js-cookie: ">=3.0.7 <4"
   "svgo@>=4 <4.1.0": 4.1.0
   "sharp@>=0.35 <0.35.5": 0.35.5
@@ -32,6 +32,8 @@ overrides:
   follow-redirects: ">=1.16.2 <2"
   flatted: ">=3.4.2 <4"
   tmp: ">=0.2.6 <0.3"
+  cross-spawn: ">=7.1.0 <8"
+  terser: ">=5.51.3 <6"
   minimatch@<3.1.4: 3.1.4
   minimatch@>=4 <11.0.10: 11.0.10
   brace-expansion@<1.1.16: 1.1.16
