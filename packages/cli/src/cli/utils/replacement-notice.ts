@@ -1,5 +1,5 @@
 const replacementNotice = [
-  "lingo.dev is replaced by @lingo.dev/cli. Support for this package ends at the end of 2026.",
+  "lingo.dev is replaced by @lingo.dev/cli. On 29 January 2027 it stops translating with Lingo.dev, and the lingo.dev GitHub Action then passes without translating anything.",
   "Convert your i18n.json with npx @lingo.dev/cli migrate, then follow the migration guide:",
   "https://lingo.dev/docs/devtools/cli/migration",
 ];
