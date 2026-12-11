@@ -1,5 +1,9 @@
 # Lingo.dev Integration for Directus
 
+> [!WARNING]
+> This extension (`@replexica/integration-directus`) is deprecated and no longer maintained. It calls the V1 API, which stops on 29 January 2027.
+> See https://lingo.dev/docs/devtools/api/migration
+
 This is the official Lingo.dev integration for [Directus](https://directus.io), a headless CMS, enabling automated AI-powered localization within your Directus workflow.
 
 ## Overview
