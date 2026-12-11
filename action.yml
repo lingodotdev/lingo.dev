@@ -9,6 +9,11 @@ branding:
 runs:
   using: "composite"
   steps:
+    - name: Announce the cutoff
+      if: ${{ inputs.version != 'latest' }}
+      run: |
+        echo "::warning::lingo.dev is replaced by @lingo.dev/cli. On 29 January 2027 the lingo.dev GitHub Action stops translating and passes without translating anything. Before that, translation with Lingo.dev pauses for 1 hour on 20 January and for 4 hours on 22 January, from 11:00 UTC. Migration guide: https://lingo.dev/docs/devtools/cli/migration"
+      shell: bash
     - name: Run
       run: |
         npx "lingo.dev@${LINGO_ACTION_VERSION}" ci \
