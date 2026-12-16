@@ -48,25 +48,39 @@ lingo push
 
 یا مستقیماً یک موتور را با شناسه‌اش فراخوانی کنید:
 
-```javascript
-const res = await fetch("https://api.lingo.dev/process/localize", {
-  method: "POST",
-  headers: { "X-API-Key": process.env.LINGO_API_KEY, "Content-Type": "application/json" },
-  body: JSON.stringify({
-    engineId: "eng_abc123",
-    sourceLocale: "en",
-    targetLocale: "de",
-    data: { greeting: "Hello, world!", cta: "Get started" },
-  }),
-});
-
-const { data, model, usage } = await res.json();
-// data:  { greeting: "Hallo, Welt!", cta: "Jetzt starten" }
-// model: "anthropic/claude-sonnet-4.5"
-// usage: { inputTokens: 2789, outputTokens: 861, cost: 0.023012 }
+```bash
+npm install @lingo.dev/sdk
 ```
 
-|| |
+```javascript
+import { createClient } from "@lingo.dev/sdk";
+
+const lingo = createClient({
+  apiKey: process.env.LINGO_API_KEY,
+  organizationId: "org_abc123",
+});
+
+const result = await lingo.run({
+  engineId: "eng_abc123",
+  sourceLocale: "en",
+  targetLocales: ["de"],
+  documents: [
+    {
+      key: "app",
+      format: "json",
+      content: { greeting: "Hello, world!", cta: "Get started" },
+    },
+  ],
+  wait: true,
+});
+
+result.documents.app?.de; // { greeting: "Hallo, Welt!", cta: "Jetzt starten" }
+result.failures; //          [] when every locale translated
+```
+
+`@lingo.dev/sdk` یک فرایند ترجمه در موتور ایجاد می‌کند، سندها را بارگذاری می‌کند، منتظر می‌ماند تا موتور تمام مراحل را به پایان برساند و سپس ترجمه‌ها را برمی‌گرداند. زبان‌ها و تنظیمات منطقه‌ای که ترجمه‌شان ناموفق بوده است، در `result.failures` فهرست می‌شوند. این بسته در Node.js نسخهٔ ۲۰ و بالاتر، مرورگرها، Deno، Bun و محیط‌های اجرای لبه اجرا می‌شود؛ برای اطلاعات بیشتر، [مستندات کیت توسعهٔ نرم‌افزار](https://lingo.dev/en/docs/sdk) را ببینید.
+
+| | |
 | --- | --- |
 | [Lingo.dev MCP](https://lingo.dev/en/docs/mcp) | عامل کدنویسی شما از همان گفت‌وگویی که مسئله در آن مطرح شده، یک موتور می‌سازد، اصطلاحات واژه‌نامه را اضافه می‌کند، قواعد را تنظیم می‌کند و دو موتور را با هم مقایسه می‌کند |
 | [Lingo.dev CLI](https://lingo.dev/en/docs/cli) | فایل‌های مبدأ را push کنید و ترجمه‌ها را pull کنید؛ از ترمینال یا از CI. هجده قالب: JSON، YAML، Markdown، MDX، PO، XLIFF، Flutter ARB، رشته‌های Android و Xcode، SubRip، PHP |

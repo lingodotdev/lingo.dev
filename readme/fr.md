@@ -48,25 +48,39 @@ lingo push
 
 Ou appelez directement un moteur en indiquant son ID :
 
-```javascript
-const res = await fetch("https://api.lingo.dev/process/localize", {
-  method: "POST",
-  headers: { "X-API-Key": process.env.LINGO_API_KEY, "Content-Type": "application/json" },
-  body: JSON.stringify({
-    engineId: "eng_abc123",
-    sourceLocale: "en",
-    targetLocale: "de",
-    data: { greeting: "Hello, world!", cta: "Get started" },
-  }),
-});
-
-const { data, model, usage } = await res.json();
-// data:  { greeting: "Hallo, Welt!", cta: "Jetzt starten" }
-// model: "anthropic/claude-sonnet-4.5"
-// usage: { inputTokens: 2789, outputTokens: 861, cost: 0.023012 }
+```bash
+npm install @lingo.dev/sdk
 ```
 
-|| |
+```javascript
+import { createClient } from "@lingo.dev/sdk";
+
+const lingo = createClient({
+  apiKey: process.env.LINGO_API_KEY,
+  organizationId: "org_abc123",
+});
+
+const result = await lingo.run({
+  engineId: "eng_abc123",
+  sourceLocale: "en",
+  targetLocales: ["de"],
+  documents: [
+    {
+      key: "app",
+      format: "json",
+      content: { greeting: "Hello, world!", cta: "Get started" },
+    },
+  ],
+  wait: true,
+});
+
+result.documents.app?.de; // { greeting: "Hallo, Welt!", cta: "Jetzt starten" }
+result.failures; //          [] when every locale translated
+```
+
+`@lingo.dev/sdk` crée une tâche de traduction sur le moteur, téléverse les documents, attend que le moteur termine toutes les étapes, puis renvoie les traductions en répertoriant les langues en échec dans `result.failures`. Il fonctionne sous Node.js 20 et versions ultérieures, dans les navigateurs, sous Deno et Bun, ainsi que dans les environnements d’exécution en périphérie ; consultez la [documentation du SDK](https://lingo.dev/en/docs/sdk).
+
+| | |
 | --- | --- |
 | [Lingo.dev MCP](https://lingo.dev/en/docs/mcp) | Votre agent de code crée un moteur, ajoute des termes au glossaire, affine les règles et compare deux moteurs, depuis la conversation où le problème est apparu |
 | [Lingo.dev CLI](https://lingo.dev/en/docs/cli) | Envoyez les fichiers source et récupérez les traductions depuis un terminal ou via CI. Dix-huit formats : JSON, YAML, Markdown, MDX, PO, XLIFF, Flutter ARB, chaînes Android et Xcode, SubRip, PHP |

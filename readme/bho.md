@@ -48,25 +48,39 @@ lingo push
 
 भा सीधे इंजन के कॉल करीं, ओकर ID के नाँव से:
 
-```javascript
-const res = await fetch("https://api.lingo.dev/process/localize", {
-  method: "POST",
-  headers: { "X-API-Key": process.env.LINGO_API_KEY, "Content-Type": "application/json" },
-  body: JSON.stringify({
-    engineId: "eng_abc123",
-    sourceLocale: "en",
-    targetLocale: "de",
-    data: { greeting: "Hello, world!", cta: "Get started" },
-  }),
-});
-
-const { data, model, usage } = await res.json();
-// data:  { greeting: "Hallo, Welt!", cta: "Jetzt starten" }
-// model: "anthropic/claude-sonnet-4.5"
-// usage: { inputTokens: 2789, outputTokens: 861, cost: 0.023012 }
+```bash
+npm install @lingo.dev/sdk
 ```
 
-|| |
+```javascript
+import { createClient } from "@lingo.dev/sdk";
+
+const lingo = createClient({
+  apiKey: process.env.LINGO_API_KEY,
+  organizationId: "org_abc123",
+});
+
+const result = await lingo.run({
+  engineId: "eng_abc123",
+  sourceLocale: "en",
+  targetLocales: ["de"],
+  documents: [
+    {
+      key: "app",
+      format: "json",
+      content: { greeting: "Hello, world!", cta: "Get started" },
+    },
+  ],
+  wait: true,
+});
+
+result.documents.app?.de; // { greeting: "Hallo, Welt!", cta: "Jetzt starten" }
+result.failures; //          [] when every locale translated
+```
+
+`@lingo.dev/sdk` इंजन पर अनुवाद के काम बनावेला, दस्तावेज चढ़ावेला, इंजन के हर चरण पूरा होखे के बाट जोहेला, आ अनुवाद लौटावेला। जवना भाषा-क्षेत्रन के अनुवाद नाकाम भइल होखे, ओहनी के सूची `result.failures` में मिलेला। ई Node.js 20 आ ओकरा बाद के संस्करणन, ब्राउज़रन, Deno, Bun, आ एज रनटाइम में चलेला; [सॉफ्टवेयर विकास किट के दस्तावेज](https://lingo.dev/en/docs/sdk) देखीं।
+
+| | |
 | --- | --- |
 | [Lingo.dev MCP](https://lingo.dev/en/docs/mcp) | रउरा कोडिंग एजेंट ओही बातचीत से, जहाँ दिक्कत सामने आइल, इंजन बनावेले, शब्दावली के शब्द जोड़ेले, नियम के सँवारेले, आ दू गो इंजन के तुलना करेले |
 | [Lingo.dev CLI](https://lingo.dev/en/docs/cli) | टर्मिनल से भा CI से सोर्स फाइल push करीं, अनुवाद pull करीं। अठारह गो फॉर्मेट: JSON, YAML, Markdown, MDX, PO, XLIFF, Flutter ARB, Android आ Xcode strings, SubRip, PHP |

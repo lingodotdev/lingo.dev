@@ -48,25 +48,39 @@ lingo push
 
 Oppure chiama un motore direttamente, indicandolo tramite ID:
 
-```javascript
-const res = await fetch("https://api.lingo.dev/process/localize", {
-  method: "POST",
-  headers: { "X-API-Key": process.env.LINGO_API_KEY, "Content-Type": "application/json" },
-  body: JSON.stringify({
-    engineId: "eng_abc123",
-    sourceLocale: "en",
-    targetLocale: "de",
-    data: { greeting: "Hello, world!", cta: "Get started" },
-  }),
-});
-
-const { data, model, usage } = await res.json();
-// data:  { greeting: "Hallo, Welt!", cta: "Jetzt starten" }
-// model: "anthropic/claude-sonnet-4.5"
-// usage: { inputTokens: 2789, outputTokens: 861, cost: 0.023012 }
+```bash
+npm install @lingo.dev/sdk
 ```
 
-|| |
+```javascript
+import { createClient } from "@lingo.dev/sdk";
+
+const lingo = createClient({
+  apiKey: process.env.LINGO_API_KEY,
+  organizationId: "org_abc123",
+});
+
+const result = await lingo.run({
+  engineId: "eng_abc123",
+  sourceLocale: "en",
+  targetLocales: ["de"],
+  documents: [
+    {
+      key: "app",
+      format: "json",
+      content: { greeting: "Hello, world!", cta: "Get started" },
+    },
+  ],
+  wait: true,
+});
+
+result.documents.app?.de; // { greeting: "Hallo, Welt!", cta: "Jetzt starten" }
+result.failures; //          [] when every locale translated
+```
+
+`@lingo.dev/sdk` avvia un processo di traduzione sul motore, carica i documenti, attende che il motore completi tutte le fasi e restituisce le traduzioni, elencando in `result.failures` le eventuali impostazioni locali per cui la traduzione non è riuscita. Funziona con Node.js 20 e versioni successive, nei browser, con Deno, Bun e negli ambienti di esecuzione edge; consulta la [documentazione dell'SDK](https://lingo.dev/en/docs/sdk).
+
+| | |
 | --- | --- |
 | [Lingo.dev MCP](https://lingo.dev/en/docs/mcp) | Il tuo agente di coding crea un motore, aggiunge termini al glossario, affina le regole e confronta due motori, direttamente nella conversazione in cui è emerso il problema |
 | [Lingo.dev CLI](https://lingo.dev/en/docs/cli) | Invia i file sorgente e recupera le traduzioni, dal terminale o dalla CI. Diciotto formati: JSON, YAML, Markdown, MDX, PO, XLIFF, Flutter ARB, stringhe Android e Xcode, SubRip, PHP |

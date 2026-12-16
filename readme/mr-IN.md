@@ -48,23 +48,37 @@ lingo push
 
 किंवा, आयडीने नाव देऊन इंजिनला थेट कॉल करा:
 
+```bash
+npm install @lingo.dev/sdk
+```
+
 ```javascript
-const res = await fetch("https://api.lingo.dev/process/localize", {
-  method: "POST",
-  headers: { "X-API-Key": process.env.LINGO_API_KEY, "Content-Type": "application/json" },
-  body: JSON.stringify({
-    engineId: "eng_abc123",
-    sourceLocale: "en",
-    targetLocale: "de",
-    data: { greeting: "Hello, world!", cta: "Get started" },
-  }),
+import { createClient } from "@lingo.dev/sdk";
+
+const lingo = createClient({
+  apiKey: process.env.LINGO_API_KEY,
+  organizationId: "org_abc123",
 });
 
-const { data, model, usage } = await res.json();
-// data:  { greeting: "Hallo, Welt!", cta: "Jetzt starten" }
-// model: "anthropic/claude-sonnet-4.5"
-// usage: { inputTokens: 2789, outputTokens: 861, cost: 0.023012 }
+const result = await lingo.run({
+  engineId: "eng_abc123",
+  sourceLocale: "en",
+  targetLocales: ["de"],
+  documents: [
+    {
+      key: "app",
+      format: "json",
+      content: { greeting: "Hello, world!", cta: "Get started" },
+    },
+  ],
+  wait: true,
+});
+
+result.documents.app?.de; // { greeting: "Hallo, Welt!", cta: "Jetzt starten" }
+result.failures; //          [] when every locale translated
 ```
+
+`@lingo.dev/sdk` भाषांतर इंजिनवर भाषांतराचे काम तयार करते, दस्तऐवज अपलोड करते, इंजिनचा प्रत्येक टप्पा पूर्ण होईपर्यंत थांबते आणि भाषांतरे परत देते. ज्या भाषिक प्रदेशांसाठी भाषांतर अयशस्वी झाले, त्यांची यादी `result.failures` मध्ये दिली जाते. हे Node.js 20 आणि त्यापुढील आवृत्त्यांमध्ये, ब्राउझरमध्ये, Deno, Bun आणि एज रनटाइममध्ये चालते; [SDK दस्तऐवज](https://lingo.dev/en/docs/sdk) पाहा.
 
 | | |
 | --- | --- |

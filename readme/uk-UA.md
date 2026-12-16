@@ -48,23 +48,37 @@ lingo push
 
 Або викликайте рушій напряму, вказавши його ID:
 
+```bash
+npm install @lingo.dev/sdk
+```
+
 ```javascript
-const res = await fetch("https://api.lingo.dev/process/localize", {
-  method: "POST",
-  headers: { "X-API-Key": process.env.LINGO_API_KEY, "Content-Type": "application/json" },
-  body: JSON.stringify({
-    engineId: "eng_abc123",
-    sourceLocale: "en",
-    targetLocale: "de",
-    data: { greeting: "Hello, world!", cta: "Get started" },
-  }),
+import { createClient } from "@lingo.dev/sdk";
+
+const lingo = createClient({
+  apiKey: process.env.LINGO_API_KEY,
+  organizationId: "org_abc123",
 });
 
-const { data, model, usage } = await res.json();
-// data:  { greeting: "Hallo, Welt!", cta: "Jetzt starten" }
-// model: "anthropic/claude-sonnet-4.5"
-// usage: { inputTokens: 2789, outputTokens: 861, cost: 0.023012 }
+const result = await lingo.run({
+  engineId: "eng_abc123",
+  sourceLocale: "en",
+  targetLocales: ["de"],
+  documents: [
+    {
+      key: "app",
+      format: "json",
+      content: { greeting: "Hello, world!", cta: "Get started" },
+    },
+  ],
+  wait: true,
+});
+
+result.documents.app?.de; // { greeting: "Hallo, Welt!", cta: "Jetzt starten" }
+result.failures; //          [] when every locale translated
 ```
+
+`@lingo.dev/sdk` створює завдання перекладу в рушії, завантажує документи, чекає на завершення всіх етапів обробки й повертає переклади, а локалі, які не вдалося перекласти, перелічує в `result.failures`. Пакет працює в Node.js 20 і новіших версіях, браузерах, Deno, Bun і периферійних середовищах виконання; див. [документацію SDK](https://lingo.dev/en/docs/sdk).
 
 | | |
 | --- | --- |

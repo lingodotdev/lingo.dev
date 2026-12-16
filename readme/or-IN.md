@@ -48,25 +48,39 @@ lingo push
 
 କିମ୍ବା, ID ଦେଇ ଏକ ଇଞ୍ଜିନକୁ ସିଧାସଳଖ ଡାକନ୍ତୁ:
 
-```javascript
-const res = await fetch("https://api.lingo.dev/process/localize", {
-  method: "POST",
-  headers: { "X-API-Key": process.env.LINGO_API_KEY, "Content-Type": "application/json" },
-  body: JSON.stringify({
-    engineId: "eng_abc123",
-    sourceLocale: "en",
-    targetLocale: "de",
-    data: { greeting: "Hello, world!", cta: "Get started" },
-  }),
-});
-
-const { data, model, usage } = await res.json();
-// data:  { greeting: "Hallo, Welt!", cta: "Jetzt starten" }
-// model: "anthropic/claude-sonnet-4.5"
-// usage: { inputTokens: 2789, outputTokens: 861, cost: 0.023012 }
+```bash
+npm install @lingo.dev/sdk
 ```
 
-|| |
+```javascript
+import { createClient } from "@lingo.dev/sdk";
+
+const lingo = createClient({
+  apiKey: process.env.LINGO_API_KEY,
+  organizationId: "org_abc123",
+});
+
+const result = await lingo.run({
+  engineId: "eng_abc123",
+  sourceLocale: "en",
+  targetLocales: ["de"],
+  documents: [
+    {
+      key: "app",
+      format: "json",
+      content: { greeting: "Hello, world!", cta: "Get started" },
+    },
+  ],
+  wait: true,
+});
+
+result.documents.app?.de; // { greeting: "Hallo, Welt!", cta: "Jetzt starten" }
+result.failures; //          [] when every locale translated
+```
+
+`@lingo.dev/sdk` ଇଞ୍ଜିନ୍‌ରେ ଏକ ଅନୁବାଦ କାର୍ଯ୍ୟ ସୃଷ୍ଟି କରେ, ଦସ୍ତାବିଜଗୁଡ଼ିକୁ ଅପଲୋଡ୍ କରେ, ଇଞ୍ଜିନ୍ ପ୍ରତ୍ୟେକ ପର୍ଯ୍ୟାୟ ସମ୍ପୂର୍ଣ୍ଣ କରିବା ଯାଏଁ ଅପେକ୍ଷା କରେ ଏବଂ ଅନୁବାଦଗୁଡ଼ିକୁ ଫେରାଏ। ଯେଉଁ ଭାଷା-ଅଞ୍ଚଳଗୁଡ଼ିକ ପାଇଁ ଅନୁବାଦ ବିଫଳ ହୁଏ, ସେଗୁଡ଼ିକର ତାଲିକା `result.failures`ରେ ମିଳେ। ଏହା Node.js ୨୦ ଓ ପରବର୍ତ୍ତୀ ସଂସ୍କରଣ, ବ୍ରାଉଜର୍, Deno, Bun ଏବଂ ଏଜ୍ ରନ୍‌ଟାଇମ୍‌ଗୁଡ଼ିକରେ ଚାଲେ; [SDK ଦସ୍ତାବିଜ](https://lingo.dev/en/docs/sdk) ଦେଖନ୍ତୁ।
+
+| | |
 | --- | --- |
 | [Lingo.dev MCP](https://lingo.dev/en/docs/mcp) | ଆପଣଙ୍କ କୋଡିଂ ଏଜେଣ୍ଟ ଗୋଟିଏ ଇଞ୍ଜିନ ତିଆରି କରେ, ଶବ୍ଦକୋଷ ଶବ୍ଦ ଯୋଡ଼େ, ନିୟମଗୁଡ଼ିକୁ ସୁସମନ୍ୱୟ କରେ, ଏବଂ ସମସ୍ୟା ଯେଉଁ ଆଲୋଚନାରେ ଦେଖାଦେଇଥିଲା ସେଠାରୁ ଦୁଇଟି ଇଞ୍ଜିନକୁ ତୁଳନା କରେ |
 | [Lingo.dev CLI](https://lingo.dev/en/docs/cli) | ଟର୍ମିନାଲରୁ କିମ୍ବା CI ରୁ ଉତ୍ସ ଫାଇଲଗୁଡ଼ିକୁ push କରନ୍ତୁ ଏବଂ ଅନୁବାଦଗୁଡ଼ିକୁ pull କରନ୍ତୁ। ଅଠାରୋଟି ଫର୍ମାଟ୍: JSON, YAML, Markdown, MDX, PO, XLIFF, Flutter ARB, Android ଏବଂ Xcode strings, SubRip, PHP |
