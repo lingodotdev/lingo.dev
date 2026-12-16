@@ -48,25 +48,39 @@ lingo push
 
 O llama a un motor directamente, indicando su ID:
 
-```javascript
-const res = await fetch("https://api.lingo.dev/process/localize", {
-  method: "POST",
-  headers: { "X-API-Key": process.env.LINGO_API_KEY, "Content-Type": "application/json" },
-  body: JSON.stringify({
-    engineId: "eng_abc123",
-    sourceLocale: "en",
-    targetLocale: "de",
-    data: { greeting: "Hello, world!", cta: "Get started" },
-  }),
-});
-
-const { data, model, usage } = await res.json();
-// data:  { greeting: "Hallo, Welt!", cta: "Jetzt starten" }
-// model: "anthropic/claude-sonnet-4.5"
-// usage: { inputTokens: 2789, outputTokens: 861, cost: 0.023012 }
+```bash
+npm install @lingo.dev/sdk
 ```
 
-|| |
+```javascript
+import { createClient } from "@lingo.dev/sdk";
+
+const lingo = createClient({
+  apiKey: process.env.LINGO_API_KEY,
+  organizationId: "org_abc123",
+});
+
+const result = await lingo.run({
+  engineId: "eng_abc123",
+  sourceLocale: "en",
+  targetLocales: ["de"],
+  documents: [
+    {
+      key: "app",
+      format: "json",
+      content: { greeting: "Hello, world!", cta: "Get started" },
+    },
+  ],
+  wait: true,
+});
+
+result.documents.app?.de; // { greeting: "Hallo, Welt!", cta: "Jetzt starten" }
+result.failures; //          [] when every locale translated
+```
+
+`@lingo.dev/sdk` crea una tarea de traducción en el motor, sube los documentos, espera a que el motor complete todas las etapas y devuelve las traducciones. Los idiomas cuya traducción haya fallado se recogen en `result.failures`. Para más información, consulta la [documentación del SDK](https://lingo.dev/en/docs/sdk).
+
+| | |
 | --- | --- |
 | [Lingo.dev MCP](https://lingo.dev/en/docs/mcp) | Tu agente de programación crea un motor, añade términos al glosario, ajusta reglas y compara dos motores desde la misma conversación en la que surgió el problema |
 | [Lingo.dev CLI](https://lingo.dev/en/docs/cli) | Envía archivos fuente y recupera traducciones desde un terminal o desde CI. Dieciocho formatos: JSON, YAML, Markdown, MDX, PO, XLIFF, Flutter ARB, cadenas de Android y Xcode, SubRip, PHP |

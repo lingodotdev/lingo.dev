@@ -48,23 +48,37 @@ lingo push
 
 Oder rufen Sie eine Engine direkt auf – per ID:
 
+```bash
+npm install @lingo.dev/sdk
+```
+
 ```javascript
-const res = await fetch("https://api.lingo.dev/process/localize", {
-  method: "POST",
-  headers: { "X-API-Key": process.env.LINGO_API_KEY, "Content-Type": "application/json" },
-  body: JSON.stringify({
-    engineId: "eng_abc123",
-    sourceLocale: "en",
-    targetLocale: "de",
-    data: { greeting: "Hello, world!", cta: "Get started" },
-  }),
+import { createClient } from "@lingo.dev/sdk";
+
+const lingo = createClient({
+  apiKey: process.env.LINGO_API_KEY,
+  organizationId: "org_abc123",
 });
 
-const { data, model, usage } = await res.json();
-// data:  { greeting: "Hallo, Welt!", cta: "Jetzt starten" }
-// model: "anthropic/claude-sonnet-4.5"
-// usage: { inputTokens: 2789, outputTokens: 861, cost: 0.023012 }
+const result = await lingo.run({
+  engineId: "eng_abc123",
+  sourceLocale: "en",
+  targetLocales: ["de"],
+  documents: [
+    {
+      key: "app",
+      format: "json",
+      content: { greeting: "Hello, world!", cta: "Get started" },
+    },
+  ],
+  wait: true,
+});
+
+result.documents.app?.de; // { greeting: "Hallo, Welt!", cta: "Jetzt starten" }
+result.failures; //          [] when every locale translated
 ```
+
+`@lingo.dev/sdk` erstellt in der Engine einen Übersetzungsauftrag, lädt die Dokumente hoch, wartet, bis alle von der Engine ausgeführten Phasen abgeschlossen sind, und gibt die Übersetzungen zurück. Sprachen, bei denen ein Fehler aufgetreten ist, sind in `result.failures` aufgeführt. Weitere Informationen findest du in der [SDK-Dokumentation](https://lingo.dev/en/docs/sdk).
 
 | | |
 | --- | --- |

@@ -48,25 +48,39 @@ lingo push
 
 లేదా, ID పేర్కొని నేరుగా ఒక ఇంజిన్‌ను కాల్ చేయండి:
 
-```javascript
-const res = await fetch("https://api.lingo.dev/process/localize", {
-  method: "POST",
-  headers: { "X-API-Key": process.env.LINGO_API_KEY, "Content-Type": "application/json" },
-  body: JSON.stringify({
-    engineId: "eng_abc123",
-    sourceLocale: "en",
-    targetLocale: "de",
-    data: { greeting: "Hello, world!", cta: "Get started" },
-  }),
-});
-
-const { data, model, usage } = await res.json();
-// data:  { greeting: "Hallo, Welt!", cta: "Jetzt starten" }
-// model: "anthropic/claude-sonnet-4.5"
-// usage: { inputTokens: 2789, outputTokens: 861, cost: 0.023012 }
+```bash
+npm install @lingo.dev/sdk
 ```
 
-|| |
+```javascript
+import { createClient } from "@lingo.dev/sdk";
+
+const lingo = createClient({
+  apiKey: process.env.LINGO_API_KEY,
+  organizationId: "org_abc123",
+});
+
+const result = await lingo.run({
+  engineId: "eng_abc123",
+  sourceLocale: "en",
+  targetLocales: ["de"],
+  documents: [
+    {
+      key: "app",
+      format: "json",
+      content: { greeting: "Hello, world!", cta: "Get started" },
+    },
+  ],
+  wait: true,
+});
+
+result.documents.app?.de; // { greeting: "Hallo, Welt!", cta: "Jetzt starten" }
+result.failures; //          [] when every locale translated
+```
+
+`@lingo.dev/sdk` ఇంజిన్‌లో అనువాద పనిని ప్రారంభించి, పత్రాలను అప్‌లోడ్ చేసి, ఇంజిన్ నిర్వహించే ప్రతి దశ పూర్తయ్యే వరకు వేచి ఉండి, అనువాదాలను అందిస్తుంది. అనువాదం విఫలమైన భాషా ప్రాంతాలను `result.failures`లో జాబితా చేస్తుంది. మరింత సమాచారం కోసం, [SDK పత్రాలను](https://lingo.dev/en/docs/sdk) చూడండి.
+
+| | |
 | --- | --- |
 | [Lingo.dev MCP](https://lingo.dev/en/docs/mcp) | సమస్య కనిపించిన అదే సంభాషణలోనే, మీ coding agent ఒక ఇంజిన్‌ను సృష్టించగలదు, పదకోశ పదాలను జోడించగలదు, నియమాలను మెరుగుపరచగలదు, రెండు ఇంజిన్‌లను పోల్చగలదు |
 | [Lingo.dev CLI](https://lingo.dev/en/docs/cli) | టెర్మినల్ నుంచీ లేదా CI నుంచీ source ఫైళ్లను push చేయండి, అనువాదాలను pull చేయండి. 18 ఫార్మాట్‌లు: JSON, YAML, Markdown, MDX, PO, XLIFF, Flutter ARB, Android మరియు Xcode strings, SubRip, PHP |

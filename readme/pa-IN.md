@@ -48,23 +48,37 @@ lingo push
 
 ਜਾਂ ਕਿਸੇ ਇੰਜਨ ਨੂੰ ਸਿੱਧਾ ਕਾਲ ਕਰੋ, ਉਸਨੂੰ ID ਨਾਲ ਦਰਸਾਉਂਦੇ ਹੋਏ:
 
+```bash
+npm install @lingo.dev/sdk
+```
+
 ```javascript
-const res = await fetch("https://api.lingo.dev/process/localize", {
-  method: "POST",
-  headers: { "X-API-Key": process.env.LINGO_API_KEY, "Content-Type": "application/json" },
-  body: JSON.stringify({
-    engineId: "eng_abc123",
-    sourceLocale: "en",
-    targetLocale: "de",
-    data: { greeting: "Hello, world!", cta: "Get started" },
-  }),
+import { createClient } from "@lingo.dev/sdk";
+
+const lingo = createClient({
+  apiKey: process.env.LINGO_API_KEY,
+  organizationId: "org_abc123",
 });
 
-const { data, model, usage } = await res.json();
-// data:  { greeting: "Hallo, Welt!", cta: "Jetzt starten" }
-// model: "anthropic/claude-sonnet-4.5"
-// usage: { inputTokens: 2789, outputTokens: 861, cost: 0.023012 }
+const result = await lingo.run({
+  engineId: "eng_abc123",
+  sourceLocale: "en",
+  targetLocales: ["de"],
+  documents: [
+    {
+      key: "app",
+      format: "json",
+      content: { greeting: "Hello, world!", cta: "Get started" },
+    },
+  ],
+  wait: true,
+});
+
+result.documents.app?.de; // { greeting: "Hallo, Welt!", cta: "Jetzt starten" }
+result.failures; //          [] when every locale translated
 ```
+
+`@lingo.dev/sdk` ਇੰਜਣ ਉੱਤੇ ਅਨੁਵਾਦ ਦਾ ਕੰਮ ਬਣਾਉਂਦਾ ਹੈ, ਦਸਤਾਵੇਜ਼ ਚੜ੍ਹਾਉਂਦਾ ਹੈ, ਇੰਜਣ ਵੱਲੋਂ ਚਲਾਏ ਜਾਂਦੇ ਹਰ ਪੜਾਅ ਦੇ ਪੂਰਾ ਹੋਣ ਦੀ ਉਡੀਕ ਕਰਦਾ ਹੈ ਅਤੇ ਅਨੁਵਾਦ ਵਾਪਸ ਦਿੰਦਾ ਹੈ। ਜਿਨ੍ਹਾਂ ਭਾਸ਼ਾਈ ਖੇਤਰਾਂ ਲਈ ਅਨੁਵਾਦ ਅਸਫਲ ਰਹਿੰਦਾ ਹੈ, ਉਨ੍ਹਾਂ ਦੀ ਸੂਚੀ `result.failures` ਵਿੱਚ ਦਿੱਤੀ ਜਾਂਦੀ ਹੈ। ਹੋਰ ਜਾਣਕਾਰੀ ਲਈ, [ਸਾਫ਼ਟਵੇਅਰ ਵਿਕਾਸ ਕਿੱਟ ਦੇ ਦਸਤਾਵੇਜ਼](https://lingo.dev/en/docs/sdk) ਵੇਖੋ।
 
 | | |
 | --- | --- |

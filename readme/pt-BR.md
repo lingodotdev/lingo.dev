@@ -48,25 +48,39 @@ lingo push
 
 Ou chame um engine diretamente, informando o ID:
 
-```javascript
-const res = await fetch("https://api.lingo.dev/process/localize", {
-  method: "POST",
-  headers: { "X-API-Key": process.env.LINGO_API_KEY, "Content-Type": "application/json" },
-  body: JSON.stringify({
-    engineId: "eng_abc123",
-    sourceLocale: "en",
-    targetLocale: "de",
-    data: { greeting: "Hello, world!", cta: "Get started" },
-  }),
-});
-
-const { data, model, usage } = await res.json();
-// data:  { greeting: "Hallo, Welt!", cta: "Jetzt starten" }
-// model: "anthropic/claude-sonnet-4.5"
-// usage: { inputTokens: 2789, outputTokens: 861, cost: 0.023012 }
+```bash
+npm install @lingo.dev/sdk
 ```
 
-|| |
+```javascript
+import { createClient } from "@lingo.dev/sdk";
+
+const lingo = createClient({
+  apiKey: process.env.LINGO_API_KEY,
+  organizationId: "org_abc123",
+});
+
+const result = await lingo.run({
+  engineId: "eng_abc123",
+  sourceLocale: "en",
+  targetLocales: ["de"],
+  documents: [
+    {
+      key: "app",
+      format: "json",
+      content: { greeting: "Hello, world!", cta: "Get started" },
+    },
+  ],
+  wait: true,
+});
+
+result.documents.app?.de; // { greeting: "Hallo, Welt!", cta: "Jetzt starten" }
+result.failures; //          [] when every locale translated
+```
+
+`@lingo.dev/sdk` cria uma tarefa de tradução no engine, envia os documentos, aguarda a conclusão de todas as etapas executadas pelo engine e retorna as traduções, listando em `result.failures` os idiomas em que houve falhas. Para saber mais, consulte a [documentação do SDK](https://lingo.dev/en/docs/sdk).
+
+| | |
 | --- | --- |
 | [Lingo.dev MCP](https://lingo.dev/en/docs/mcp) | Seu agente de código cria um engine, adiciona termos ao glossário, ajusta regras e compara dois engines, tudo a partir da conversa em que o problema surgiu |
 | [Lingo.dev CLI](https://lingo.dev/en/docs/cli) | Envie arquivos-fonte e traga as traduções de volta pelo terminal ou pela CI. Dezoito formatos: JSON, YAML, Markdown, MDX, PO, XLIFF, Flutter ARB, strings de Android e Xcode, SubRip, PHP |

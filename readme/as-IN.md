@@ -48,25 +48,39 @@ lingo push
 
 অথবা ID দি এটা ইঞ্জিনক পোনপটীয়াকৈ কল কৰক:
 
-```javascript
-const res = await fetch("https://api.lingo.dev/process/localize", {
-  method: "POST",
-  headers: { "X-API-Key": process.env.LINGO_API_KEY, "Content-Type": "application/json" },
-  body: JSON.stringify({
-    engineId: "eng_abc123",
-    sourceLocale: "en",
-    targetLocale: "de",
-    data: { greeting: "Hello, world!", cta: "Get started" },
-  }),
-});
-
-const { data, model, usage } = await res.json();
-// data:  { greeting: "Hallo, Welt!", cta: "Jetzt starten" }
-// model: "anthropic/claude-sonnet-4.5"
-// usage: { inputTokens: 2789, outputTokens: 861, cost: 0.023012 }
+```bash
+npm install @lingo.dev/sdk
 ```
 
-|| |
+```javascript
+import { createClient } from "@lingo.dev/sdk";
+
+const lingo = createClient({
+  apiKey: process.env.LINGO_API_KEY,
+  organizationId: "org_abc123",
+});
+
+const result = await lingo.run({
+  engineId: "eng_abc123",
+  sourceLocale: "en",
+  targetLocales: ["de"],
+  documents: [
+    {
+      key: "app",
+      format: "json",
+      content: { greeting: "Hello, world!", cta: "Get started" },
+    },
+  ],
+  wait: true,
+});
+
+result.documents.app?.de; // { greeting: "Hallo, Welt!", cta: "Jetzt starten" }
+result.failures; //          [] when every locale translated
+```
+
+`@lingo.dev/sdk`-এ ইঞ্জিনত অনুবাদৰ এটা কাম সৃষ্টি কৰে, নথিসমূহ আপল’ড কৰে, ইঞ্জিনে চলোৱা প্ৰতিটো পৰ্যায় সম্পূৰ্ণ হোৱালৈ অপেক্ষা কৰে আৰু অনুবাদসমূহ ঘূৰাই দিয়ে। যিবোৰ ভাষা-অঞ্চলৰ অনুবাদ বিফল হয়, সেইবোৰ `result.failures`-ত তালিকাভুক্ত থাকে। অধিক তথ্যৰ বাবে [SDK-ৰ নথিপত্ৰ](https://lingo.dev/en/docs/sdk) চাওক।
+
+| | |
 | --- | --- |
 | [Lingo.dev MCP](https://lingo.dev/en/docs/mcp) | আপোনাৰ coding agent-এ সমস্যা য'ত ধৰা পৰিছিল, সেই কথোপকথনৰ পৰাই এটা ইঞ্জিন তৈয়াৰ কৰে, শব্দকোষত শব্দ যোগ কৰে, নিয়মসমূহ সূক্ষ্মভাৱে মিলায়, আৰু দুটা ইঞ্জিনৰ তুলনা কৰে |
 | [Lingo.dev CLI](https://lingo.dev/en/docs/cli) | উৎস ফাইলসমূহ push কৰক, অনুবাদসমূহ pull কৰক—টাৰ্মিনেলৰ পৰা বা CI-ৰ পৰা। ১৮টা বিন্যাস: JSON, YAML, Markdown, MDX, PO, XLIFF, Flutter ARB, Android আৰু Xcode strings, SubRip, PHP |

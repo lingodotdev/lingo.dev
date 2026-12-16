@@ -48,25 +48,39 @@ lingo push
 
 あるいは、識別子を指定してエンジンを直接呼び出すこともできます。
 
-```javascript
-const res = await fetch("https://api.lingo.dev/process/localize", {
-  method: "POST",
-  headers: { "X-API-Key": process.env.LINGO_API_KEY, "Content-Type": "application/json" },
-  body: JSON.stringify({
-    engineId: "eng_abc123",
-    sourceLocale: "en",
-    targetLocale: "de",
-    data: { greeting: "Hello, world!", cta: "Get started" },
-  }),
-});
-
-const { data, model, usage } = await res.json();
-// data:  { greeting: "Hallo, Welt!", cta: "Jetzt starten" }
-// model: "anthropic/claude-sonnet-4.5"
-// usage: { inputTokens: 2789, outputTokens: 861, cost: 0.023012 }
+```bash
+npm install @lingo.dev/sdk
 ```
 
-|| |
+```javascript
+import { createClient } from "@lingo.dev/sdk";
+
+const lingo = createClient({
+  apiKey: process.env.LINGO_API_KEY,
+  organizationId: "org_abc123",
+});
+
+const result = await lingo.run({
+  engineId: "eng_abc123",
+  sourceLocale: "en",
+  targetLocales: ["de"],
+  documents: [
+    {
+      key: "app",
+      format: "json",
+      content: { greeting: "Hello, world!", cta: "Get started" },
+    },
+  ],
+  wait: true,
+});
+
+result.documents.app?.de; // { greeting: "Hallo, Welt!", cta: "Jetzt starten" }
+result.failures; //          [] when every locale translated
+```
+
+`@lingo.dev/sdk` はエンジン上に翻訳ジョブを作成し、ドキュメントをアップロードします。エンジンが実行するすべての工程が完了するのを待ってから、翻訳結果を返します。失敗したロケールは `result.failures` に一覧表示されます。詳しくは[SDK のドキュメント](https://lingo.dev/en/docs/sdk)をご覧ください。
+
+| | |
 | --- | --- |
 | [Lingo.dev MCP](https://lingo.dev/en/docs/mcp) | 問題が見つかったその会話の流れのまま、コーディングエージェントがエンジンを作成し、用語集の項目を追加し、ルールを調整し、二つのエンジンを比較します |
 | [Lingo.dev CLI](https://lingo.dev/en/docs/cli) | ソースファイルを送信し、翻訳を取得します。端末からでも CI からでも実行できます。対応形式は十八種類。JSON、YAML、Markdown、MDX、PO、XLIFF、Flutter ARB、Android と Xcode の文字列、SubRip、PHP に対応しています |

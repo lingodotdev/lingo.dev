@@ -48,23 +48,37 @@ lingo push
 
 නැත්නම්, ID එක සඳහන් කරමින් එන්ජිනයක් සෘජුවම අමතන්න:
 
+```bash
+npm install @lingo.dev/sdk
+```
+
 ```javascript
-const res = await fetch("https://api.lingo.dev/process/localize", {
-  method: "POST",
-  headers: { "X-API-Key": process.env.LINGO_API_KEY, "Content-Type": "application/json" },
-  body: JSON.stringify({
-    engineId: "eng_abc123",
-    sourceLocale: "en",
-    targetLocale: "de",
-    data: { greeting: "Hello, world!", cta: "Get started" },
-  }),
+import { createClient } from "@lingo.dev/sdk";
+
+const lingo = createClient({
+  apiKey: process.env.LINGO_API_KEY,
+  organizationId: "org_abc123",
 });
 
-const { data, model, usage } = await res.json();
-// data:  { greeting: "Hallo, Welt!", cta: "Jetzt starten" }
-// model: "anthropic/claude-sonnet-4.5"
-// usage: { inputTokens: 2789, outputTokens: 861, cost: 0.023012 }
+const result = await lingo.run({
+  engineId: "eng_abc123",
+  sourceLocale: "en",
+  targetLocales: ["de"],
+  documents: [
+    {
+      key: "app",
+      format: "json",
+      content: { greeting: "Hello, world!", cta: "Get started" },
+    },
+  ],
+  wait: true,
+});
+
+result.documents.app?.de; // { greeting: "Hallo, Welt!", cta: "Jetzt starten" }
+result.failures; //          [] when every locale translated
 ```
+
+`@lingo.dev/sdk` පරිවර්තන යන්ත්‍රය මත පරිවර්තන කාර්යයක් නිර්මාණය කර, ලේඛන උඩුගත කර, යන්ත්‍රය ක්‍රියාත්මක කරන සෑම අදියරක්ම අවසන් වන තෙක් රැඳී සිට පරිවර්තන ලබා දෙයි. අසාර්ථක වූ භාෂා හා කලාප සැකසුම් ඇත්නම්, ඒවා `result.failures` තුළ ලැයිස්තුගත කෙරේ. වැඩි විස්තර සඳහා [SDK ලේඛන](https://lingo.dev/en/docs/sdk) බලන්න.
 
 | | |
 | --- | --- |

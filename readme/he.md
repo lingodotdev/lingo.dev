@@ -48,25 +48,39 @@ lingo push
 
 או קראו למנוע ישירות, לפי ה-ID שלו:
 
-```javascript
-const res = await fetch("https://api.lingo.dev/process/localize", {
-  method: "POST",
-  headers: { "X-API-Key": process.env.LINGO_API_KEY, "Content-Type": "application/json" },
-  body: JSON.stringify({
-    engineId: "eng_abc123",
-    sourceLocale: "en",
-    targetLocale: "de",
-    data: { greeting: "Hello, world!", cta: "Get started" },
-  }),
-});
-
-const { data, model, usage } = await res.json();
-// data:  { greeting: "Hallo, Welt!", cta: "Jetzt starten" }
-// model: "anthropic/claude-sonnet-4.5"
-// usage: { inputTokens: 2789, outputTokens: 861, cost: 0.023012 }
+```bash
+npm install @lingo.dev/sdk
 ```
 
-|| |
+```javascript
+import { createClient } from "@lingo.dev/sdk";
+
+const lingo = createClient({
+  apiKey: process.env.LINGO_API_KEY,
+  organizationId: "org_abc123",
+});
+
+const result = await lingo.run({
+  engineId: "eng_abc123",
+  sourceLocale: "en",
+  targetLocales: ["de"],
+  documents: [
+    {
+      key: "app",
+      format: "json",
+      content: { greeting: "Hello, world!", cta: "Get started" },
+    },
+  ],
+  wait: true,
+});
+
+result.documents.app?.de; // { greeting: "Hallo, Welt!", cta: "Jetzt starten" }
+result.failures; //          [] when every locale translated
+```
+
+`@lingo.dev/sdk` יוצר משימת תרגום במנוע, מעלה את המסמכים, ממתין להשלמת כל השלבים שהמנוע מריץ ומחזיר את התרגומים. כל שפה שהתרגום אליה נכשל מופיעה ב־`result.failures`. למידע נוסף, ראו את [תיעוד ה־SDK](https://lingo.dev/en/docs/sdk).
+
+| | |
 | --- | --- |
 | [Lingo.dev MCP](https://lingo.dev/en/docs/mcp) | סוכן הקוד שלכם יוצר מנוע, מוסיף מונחים למילון, מכוונן כללים ומשווה בין שני מנועים — ישירות מתוך השיחה שבה הבעיה עלתה |
 | [Lingo.dev CLI](https://lingo.dev/en/docs/cli) | דחפו קובצי מקור ומשכו תרגומים, מהטרמינל או מ-CI. 18 פורמטים: JSON, YAML, Markdown, MDX, PO, XLIFF, Flutter ARB, מחרוזות Android ו-Xcode, SubRip, PHP |

@@ -48,23 +48,37 @@ lingo push
 
 অথবা, ID উল্লেখ করে সরাসরি একটি ইঞ্জিন কল করুন:
 
+```bash
+npm install @lingo.dev/sdk
+```
+
 ```javascript
-const res = await fetch("https://api.lingo.dev/process/localize", {
-  method: "POST",
-  headers: { "X-API-Key": process.env.LINGO_API_KEY, "Content-Type": "application/json" },
-  body: JSON.stringify({
-    engineId: "eng_abc123",
-    sourceLocale: "en",
-    targetLocale: "de",
-    data: { greeting: "Hello, world!", cta: "Get started" },
-  }),
+import { createClient } from "@lingo.dev/sdk";
+
+const lingo = createClient({
+  apiKey: process.env.LINGO_API_KEY,
+  organizationId: "org_abc123",
 });
 
-const { data, model, usage } = await res.json();
-// data:  { greeting: "Hallo, Welt!", cta: "Jetzt starten" }
-// model: "anthropic/claude-sonnet-4.5"
-// usage: { inputTokens: 2789, outputTokens: 861, cost: 0.023012 }
+const result = await lingo.run({
+  engineId: "eng_abc123",
+  sourceLocale: "en",
+  targetLocales: ["de"],
+  documents: [
+    {
+      key: "app",
+      format: "json",
+      content: { greeting: "Hello, world!", cta: "Get started" },
+    },
+  ],
+  wait: true,
+});
+
+result.documents.app?.de; // { greeting: "Hallo, Welt!", cta: "Jetzt starten" }
+result.failures; //          [] when every locale translated
 ```
+
+`@lingo.dev/sdk` ইঞ্জিনে একটি অনুবাদের কাজ তৈরি করে, নথিগুলো আপলোড করে, ইঞ্জিনের প্রতিটি ধাপ শেষ হওয়া পর্যন্ত অপেক্ষা করে এবং অনুবাদগুলো ফেরত দেয়। যেসব লোকেলে অনুবাদ ব্যর্থ হয়েছে, সেগুলোর তালিকা `result.failures`-এ থাকে। আরও জানতে [এসডিকে ডকুমেন্টেশন](https://lingo.dev/en/docs/sdk) দেখুন।
 
 | | |
 | --- | --- |

@@ -48,25 +48,39 @@ lingo push
 
 也可以直接调用某个引擎，并通过 ID 指定它：
 
-```javascript
-const res = await fetch("https://api.lingo.dev/process/localize", {
-  method: "POST",
-  headers: { "X-API-Key": process.env.LINGO_API_KEY, "Content-Type": "application/json" },
-  body: JSON.stringify({
-    engineId: "eng_abc123",
-    sourceLocale: "en",
-    targetLocale: "de",
-    data: { greeting: "Hello, world!", cta: "Get started" },
-  }),
-});
-
-const { data, model, usage } = await res.json();
-// data:  { greeting: "Hallo, Welt!", cta: "Jetzt starten" }
-// model: "anthropic/claude-sonnet-4.5"
-// usage: { inputTokens: 2789, outputTokens: 861, cost: 0.023012 }
+```bash
+npm install @lingo.dev/sdk
 ```
 
-|| |
+```javascript
+import { createClient } from "@lingo.dev/sdk";
+
+const lingo = createClient({
+  apiKey: process.env.LINGO_API_KEY,
+  organizationId: "org_abc123",
+});
+
+const result = await lingo.run({
+  engineId: "eng_abc123",
+  sourceLocale: "en",
+  targetLocales: ["de"],
+  documents: [
+    {
+      key: "app",
+      format: "json",
+      content: { greeting: "Hello, world!", cta: "Get started" },
+    },
+  ],
+  wait: true,
+});
+
+result.documents.app?.de; // { greeting: "Hallo, Welt!", cta: "Jetzt starten" }
+result.failures; //          [] when every locale translated
+```
+
+`@lingo.dev/sdk` 会在引擎上创建翻译任务并上传文档，等待引擎运行的所有阶段完成后返回译文。翻译失败的语言区域会列在 `result.failures` 中。详情请参阅 [SDK 文档](https://lingo.dev/en/docs/sdk)。
+
+| | |
 | --- | --- |
 | [Lingo.dev MCP](https://lingo.dev/en/docs/mcp) | 你的编码代理可以在问题出现的对话里直接创建引擎、添加术语表条目、调整规则，并比较两个引擎 |
 | [Lingo.dev CLI](https://lingo.dev/en/docs/cli) | 可在终端或 CI 中推送源文件、拉取翻译。支持 18 种格式：JSON、YAML、Markdown、MDX、PO、XLIFF、Flutter ARB、Android 和 Xcode strings、SubRip、PHP |

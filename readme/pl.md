@@ -48,25 +48,39 @@ lingo push
 
 Możesz też wywołać silnik bezpośrednio, podając jego identyfikator:
 
-```javascript
-const res = await fetch("https://api.lingo.dev/process/localize", {
-  method: "POST",
-  headers: { "X-API-Key": process.env.LINGO_API_KEY, "Content-Type": "application/json" },
-  body: JSON.stringify({
-    engineId: "eng_abc123",
-    sourceLocale: "en",
-    targetLocale: "de",
-    data: { greeting: "Hello, world!", cta: "Get started" },
-  }),
-});
-
-const { data, model, usage } = await res.json();
-// data:  { greeting: "Hallo, Welt!", cta: "Jetzt starten" }
-// model: "anthropic/claude-sonnet-4.5"
-// usage: { inputTokens: 2789, outputTokens: 861, cost: 0.023012 }
+```bash
+npm install @lingo.dev/sdk
 ```
 
-|| |
+```javascript
+import { createClient } from "@lingo.dev/sdk";
+
+const lingo = createClient({
+  apiKey: process.env.LINGO_API_KEY,
+  organizationId: "org_abc123",
+});
+
+const result = await lingo.run({
+  engineId: "eng_abc123",
+  sourceLocale: "en",
+  targetLocales: ["de"],
+  documents: [
+    {
+      key: "app",
+      format: "json",
+      content: { greeting: "Hello, world!", cta: "Get started" },
+    },
+  ],
+  wait: true,
+});
+
+result.documents.app?.de; // { greeting: "Hallo, Welt!", cta: "Jetzt starten" }
+result.failures; //          [] when every locale translated
+```
+
+`@lingo.dev/sdk` tworzy zadanie tłumaczenia w silniku, przesyła dokumenty, czeka na zakończenie wszystkich etapów przetwarzania i zwraca tłumaczenia. Ustawienia regionalne, dla których tłumaczenie się nie powiodło, są wymienione w `result.failures`. Więcej informacji znajdziesz w [dokumentacji SDK](https://lingo.dev/en/docs/sdk).
+
+| | |
 | --- | --- |
 | [Lingo.dev MCP](https://lingo.dev/en/docs/mcp) | Twój agent programistyczny tworzy silnik, dodaje terminy do glosariusza, dostraja zasady i porównuje dwa silniki — bez wychodzenia z rozmowy, w której pojawił się problem |
 | [Lingo.dev CLI](https://lingo.dev/en/docs/cli) | Wysyłaj pliki źródłowe i pobieraj tłumaczenia z terminala lub z CI. Osiemnaście formatów: JSON, YAML, Markdown, MDX, PO, XLIFF, Flutter ARB, ciągi znaków Android i Xcode, SubRip, PHP |
