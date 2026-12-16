@@ -1,5 +1,12 @@
 # lingo.dev
 
+## 0.138.16
+
+### Patch Changes
+
+- Updated dependencies [[`fbda583`](https://github.com/lingodotdev/lingo.dev/commit/fbda5837e6c5e9031fdcc4f9add351f329c8e109)]:
+  - @lingo.dev/_sdk@0.17.5
+
 ## 0.138.15
 
 ### Patch Changes

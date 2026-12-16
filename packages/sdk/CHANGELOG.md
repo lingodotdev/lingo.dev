@@ -1,5 +1,11 @@
 # @lingo.dev/\_sdk
 
+## 0.17.5
+
+### Patch Changes
+
+- [#2284](https://github.com/lingodotdev/lingo.dev/pull/2284) [`fbda583`](https://github.com/lingodotdev/lingo.dev/commit/fbda5837e6c5e9031fdcc4f9add351f329c8e109) Thanks [@qtrgq](https://github.com/qtrgq)! - The README marks the package as deprecated, says the V1 API stops on 29 January 2027, and links the migration guides.
+
 ## 0.17.4
 
 ### Patch Changes
