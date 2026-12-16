@@ -1,5 +1,13 @@
 # lingo.dev
 
+## 0.138.15
+
+### Patch Changes
+
+- [#2282](https://github.com/lingodotdev/lingo.dev/pull/2282) [`e8a91f7`](https://github.com/lingodotdev/lingo.dev/commit/e8a91f7d51cb351982285e5c533a49a37cbd6554) Thanks [@qtrgq](https://github.com/qtrgq)! - Show how to call an engine through `@lingo.dev/sdk` in the README, in place of the raw `fetch` to the V1 route `/process/localize`, which stops on 29 January 2027.
+
+- [#2280](https://github.com/lingodotdev/lingo.dev/pull/2280) [`1e21552`](https://github.com/lingodotdev/lingo.dev/commit/1e21552893d58fde6c5b94b21cf413972a284486) Thanks [@qtrgq](https://github.com/qtrgq)! - The replacement notice now says support for this package ends on 29 January 2027, and links the migration guide at https://lingo.dev/en/docs/cli/migrate-from-v0.
+
 ## 0.138.14
 
 ### Patch Changes
