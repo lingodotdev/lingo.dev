@@ -1,6 +1,9 @@
 # Lingo.dev Compiler (Legacy)
 
-> **DEPRECATED:** This package (`@lingo.dev/_compiler`) is deprecated. Please migrate to `@lingo.dev/compiler` (the new compiler).
+> [!WARNING]
+> `@lingo.dev/_compiler` is deprecated. Use `@lingo.dev/compiler`, and set `models` to your own LLM provider,
+> for example `{ "*:*": "openrouter:openai/gpt-4o-mini" }`: the `lingo.dev` model stops on 29 January 2027.
+> Until you switch, this package takes the same `models` map. See https://lingo.dev/docs/devtools/api/migration#compiler
 
 ## Migration
 
