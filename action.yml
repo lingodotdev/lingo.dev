@@ -9,11 +9,6 @@ branding:
 runs:
   using: "composite"
   steps:
-    - name: Announce the cutoff
-      if: ${{ inputs.version != 'latest' }}
-      run: |
-        echo "::warning::lingo.dev is replaced by @lingo.dev/cli. Support for this package ends on 29 January 2027. Migration guide: https://lingo.dev/en/docs/cli/migrate-from-v0"
-      shell: bash
     - name: Run
       run: |
         npx "lingo.dev@${LINGO_ACTION_VERSION}" ci \
