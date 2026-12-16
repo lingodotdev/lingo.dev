@@ -1,5 +1,11 @@
 # @lingo.dev/\_compiler
 
+## 0.12.18
+
+### Patch Changes
+
+- [#2280](https://github.com/lingodotdev/lingo.dev/pull/2280) [`1e21552`](https://github.com/lingodotdev/lingo.dev/commit/1e21552893d58fde6c5b94b21cf413972a284486) Thanks [@qtrgq](https://github.com/qtrgq)! - The README says the `lingo.dev` model stops on 29 January 2027 and points to `@lingo.dev/compiler` with your own LLM provider.
+
 ## 0.12.17
 
 ### Patch Changes
