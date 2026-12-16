@@ -78,7 +78,7 @@ result.documents.app?.de; // { greeting: "Hallo, Welt!", cta: "Jetzt starten" }
 result.failures; //          [] when every locale translated
 ```
 
-`@lingo.dev/sdk` creates a translation job on the engine, uploads the documents, waits for every stage the engine runs and returns the translations, with any locale that failed listed in `result.failures`. It runs in Node.js 20 and later, browsers, Deno, Bun and edge runtimes; see the [SDK docs](https://lingo.dev/en/docs/sdk).
+`@lingo.dev/sdk` creates a translation job on the engine, uploads the documents, waits for every stage the engine runs and returns the translations, with any locale that failed listed in `result.failures`. For more information see [SDK docs](https://lingo.dev/en/docs/sdk).
 
 | | |
 | --- | --- |
