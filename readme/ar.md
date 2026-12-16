@@ -78,7 +78,7 @@ result.documents.app?.de; // { greeting: "Hallo, Welt!", cta: "Jetzt starten" }
 result.failures; //          [] when every locale translated
 ```
 
-تُنشئ `@lingo.dev/sdk` مهمة ترجمة على المحرك، وترفع المستندات، وتنتظر حتى يُكمل المحرك جميع المراحل، ثم تُعيد الترجمات، مع إدراج أي إعدادات محلية تعذّرت ترجمتها في `result.failures`. وتعمل على Node.js 20 والإصدارات الأحدث، وفي المتصفحات وDeno وBun وبيئات التشغيل الطرفية؛ راجع [وثائق SDK](https://lingo.dev/en/docs/sdk).
+تُنشئ `@lingo.dev/sdk` مهمة ترجمة على المحرك، وترفع المستندات، وتنتظر اكتمال جميع المراحل التي ينفّذها المحرك، ثم تُعيد الترجمات، مع إدراج أي إعداد محلي فشلت ترجمته في `result.failures`. لمزيد من المعلومات، راجع [وثائق SDK](https://lingo.dev/en/docs/sdk).
 
 | | |
 | --- | --- |

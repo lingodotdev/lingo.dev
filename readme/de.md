@@ -78,7 +78,7 @@ result.documents.app?.de; // { greeting: "Hallo, Welt!", cta: "Jetzt starten" }
 result.failures; //          [] when every locale translated
 ```
 
-`@lingo.dev/sdk` erstellt in der Engine einen Übersetzungsauftrag, lädt die Dokumente hoch, wartet, bis die Engine alle Phasen abgeschlossen hat, und gibt die Übersetzungen zurück. Fehlgeschlagene Sprachen sind in `result.failures` aufgeführt. Das SDK läuft mit Node.js 20 oder höher sowie in Browsern, Deno, Bun und Edge-Runtimes. Weitere Informationen findest du in der [SDK-Dokumentation](https://lingo.dev/en/docs/sdk).
+`@lingo.dev/sdk` erstellt in der Engine einen Übersetzungsauftrag, lädt die Dokumente hoch, wartet, bis alle von der Engine ausgeführten Phasen abgeschlossen sind, und gibt die Übersetzungen zurück. Sprachen, bei denen ein Fehler aufgetreten ist, sind in `result.failures` aufgeführt. Weitere Informationen findest du in der [SDK-Dokumentation](https://lingo.dev/en/docs/sdk).
 
 | | |
 | --- | --- |

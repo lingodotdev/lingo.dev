@@ -78,7 +78,7 @@ result.documents.app?.de; // { greeting: "Hallo, Welt!", cta: "Jetzt starten" }
 result.failures; //          [] when every locale translated
 ```
 
-`@lingo.dev/sdk`, yerelleştirme motorunda bir çeviri işi oluşturur, belgeleri yükler, yerelleştirme motorunun tüm aşamaları tamamlamasını bekler ve çevirileri döndürür. Çevirisi başarısız olan yerel ayarlar `result.failures` içinde listelenir. Node.js 20 ve sonraki sürümlerde, tarayıcılarda, Deno, Bun ve uç çalışma ortamlarında çalışır; [SDK belgelerine](https://lingo.dev/en/docs/sdk) göz atın.
+`@lingo.dev/sdk`, yerelleştirme motorunda bir çeviri işi oluşturur, belgeleri yükler, yerelleştirme motorunun yürüttüğü tüm aşamaların tamamlanmasını bekler ve çevirileri döndürür. Çevirisi başarısız olan yerel ayarlar `result.failures` içinde listelenir. Daha fazla bilgi için [SDK belgelerine](https://lingo.dev/en/docs/sdk) göz atın.
 
 | | |
 | --- | --- |

@@ -78,7 +78,7 @@ result.documents.app?.de; // { greeting: "Hallo, Welt!", cta: "Jetzt starten" }
 result.failures; //          [] when every locale translated
 ```
 
-`@lingo.dev/sdk` crea un trabajo de traducción en el motor, sube los documentos, espera a que el motor complete todas las etapas y devuelve las traducciones junto con una lista de los idiomas cuya traducción haya fallado en `result.failures`. Funciona en Node.js 20 y versiones posteriores, navegadores, Deno, Bun y entornos de ejecución perimetrales; consulta la [documentación del SDK](https://lingo.dev/en/docs/sdk).
+`@lingo.dev/sdk` crea una tarea de traducción en el motor, sube los documentos, espera a que el motor complete todas las etapas y devuelve las traducciones. Los idiomas cuya traducción haya fallado se recogen en `result.failures`. Para más información, consulta la [documentación del SDK](https://lingo.dev/en/docs/sdk).
 
 | | |
 | --- | --- |

@@ -78,7 +78,7 @@ result.documents.app?.de; // { greeting: "Hallo, Welt!", cta: "Jetzt starten" }
 result.failures; //          [] when every locale translated
 ```
 
-`@lingo.dev/sdk` 会在引擎上创建翻译任务并上传文档，等待引擎完成所有阶段后返回译文。失败的语言区域会列在 `result.failures` 中。它支持 Node.js 20 及更高版本、浏览器、Deno、Bun 和边缘运行时；详情请参阅 [SDK 文档](https://lingo.dev/en/docs/sdk)。
+`@lingo.dev/sdk` 会在引擎上创建翻译任务并上传文档，等待引擎运行的所有阶段完成后返回译文。翻译失败的语言区域会列在 `result.failures` 中。详情请参阅 [SDK 文档](https://lingo.dev/en/docs/sdk)。
 
 | | |
 | --- | --- |

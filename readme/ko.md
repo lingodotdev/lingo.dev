@@ -78,7 +78,7 @@ result.documents.app?.de; // { greeting: "Hallo, Welt!", cta: "Jetzt starten" }
 result.failures; //          [] when every locale translated
 ```
 
-`@lingo.dev/sdk`는 엔진에 번역 작업을 생성하고 문서를 업로드한 다음, 엔진이 모든 단계를 마칠 때까지 기다린 후 번역 결과를 반환합니다. 번역에 실패한 로캘은 `result.failures`에 표시됩니다. Node.js 20 이상, 브라우저, Deno, Bun 및 엣지 런타임에서 실행할 수 있습니다. [SDK 문서](https://lingo.dev/en/docs/sdk)를 참고하세요.
+`@lingo.dev/sdk`는 엔진에 번역 작업을 생성하고 문서를 업로드한 다음, 엔진에서 실행되는 모든 단계가 완료될 때까지 기다린 뒤 번역 결과를 반환합니다. 번역에 실패한 로캘은 `result.failures`에 표시됩니다. 자세한 내용은 [SDK 문서](https://lingo.dev/en/docs/sdk)를 참고하세요.
 
 | | |
 | --- | --- |

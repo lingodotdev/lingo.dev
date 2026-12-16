@@ -78,7 +78,7 @@ result.documents.app?.de; // { greeting: "Hallo, Welt!", cta: "Jetzt starten" }
 result.failures; //          [] when every locale translated
 ```
 
-`@lingo.dev/sdk` יוצר משימת תרגום במנוע, מעלה את המסמכים, ממתין שהמנוע ישלים את כל השלבים ומחזיר את התרגומים. השפות שהתרגום אליהן נכשל מופיעות ב־`result.failures`. הוא פועל ב־Node.js מגרסה 20 ואילך, בדפדפנים, ב־Deno, ב־Bun ובסביבות ריצה בקצה; ראו את [תיעוד ה־SDK](https://lingo.dev/en/docs/sdk).
+`@lingo.dev/sdk` יוצר משימת תרגום במנוע, מעלה את המסמכים, ממתין להשלמת כל השלבים שהמנוע מריץ ומחזיר את התרגומים. כל שפה שהתרגום אליה נכשל מופיעה ב־`result.failures`. למידע נוסף, ראו את [תיעוד ה־SDK](https://lingo.dev/en/docs/sdk).
 
 | | |
 | --- | --- |

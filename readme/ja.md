@@ -78,7 +78,7 @@ result.documents.app?.de; // { greeting: "Hallo, Welt!", cta: "Jetzt starten" }
 result.failures; //          [] when every locale translated
 ```
 
-`@lingo.dev/sdk` はエンジンで翻訳ジョブを作成し、ドキュメントをアップロードします。エンジンですべての工程が完了するまで待機し、翻訳結果を返します。失敗したロケールは `result.failures` に一覧表示されます。Node.js 20 以降、ブラウザー、Deno、Bun、エッジランタイムで実行できます。詳しくは[SDK ドキュメント](https://lingo.dev/en/docs/sdk)をご覧ください。
+`@lingo.dev/sdk` はエンジン上に翻訳ジョブを作成し、ドキュメントをアップロードします。エンジンが実行するすべての工程が完了するのを待ってから、翻訳結果を返します。失敗したロケールは `result.failures` に一覧表示されます。詳しくは[SDK のドキュメント](https://lingo.dev/en/docs/sdk)をご覧ください。
 
 | | |
 | --- | --- |
