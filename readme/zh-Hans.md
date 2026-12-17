@@ -22,7 +22,7 @@
 
 > [!WARNING]
 > npm 包 `lingo.dev` 已弃用，现已由 `@lingo.dev/cli` 取代。该包的支持将于 2027 年 1 月 29 日结束，届时它调用的 V1 API 也将停止服务。
-> 请参阅迁移指南：https://lingo.dev/en/docs/cli/migrate-from-v0
+> 请参阅迁移指南： https://lingo.dev/en/docs/cli/migrate-from-v0
 
 ---
 

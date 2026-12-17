@@ -22,7 +22,7 @@
 
 > [!WARNING]
 > `lingo.dev` npmパッケージは非推奨となり、`@lingo.dev/cli`に置き換えられました。サポートは2027年1月29日に終了し、同日、このパッケージが呼び出すV1 APIも廃止されます。
-> 移行ガイドに従ってください：https://lingo.dev/en/docs/cli/migrate-from-v0
+> 移行ガイドに従ってください： https://lingo.dev/en/docs/cli/migrate-from-v0
 
 ---
 
