@@ -22,7 +22,7 @@
 
 > [!WARNING]
 > The `lingo.dev` npm package is deprecated and replaced by `@lingo.dev/cli`. Support for it ends on 29 January 2027, when the V1 API it calls stops.
-> Convert your `i18n.json` with `npx @lingo.dev/cli migrate`, then follow the migration guide: https://lingo.dev/en/docs/cli/migrate-from-v0
+> Follow the migration guide: https://lingo.dev/en/docs/cli/migrate-from-v0
 
 ---
 
