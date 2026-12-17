@@ -20,6 +20,10 @@
   <a href="https://github.com/lingodotdev/lingo.dev/commits/main"><img src="https://img.shields.io/github/last-commit/lingodotdev/lingo.dev" alt="آخر commit" /></a>
 </p>
 
+> [!WARNING]
+> لم تعد حزمة npm ‏`lingo.dev` موصى بها، وقد حلّت محلّها `@lingo.dev/cli`. سينتهي دعمها في ٢٩ يناير ٢٠٢٧، بالتزامن مع إيقاف الإصدار V1 من API الذي تستدعيه.
+> اتبع دليل الانتقال: https://lingo.dev/en/docs/cli/migrate-from-v0
+
 ---
 
 ## الفرق تبني محركات توطين على Lingo.dev

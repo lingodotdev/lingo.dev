@@ -20,6 +20,10 @@
   <a href="https://github.com/lingodotdev/lingo.dev/commits/main"><img src="https://img.shields.io/github/last-commit/lingodotdev/lingo.dev" alt="ఇటీవలి కమిట్" /></a>
 </p>
 
+> [!WARNING]
+> `lingo.dev` npm ప్యాకేజీని ఇకపై ఉపయోగించవద్దని సూచిస్తున్నాం. దాని స్థానంలో `@lingo.dev/cli` అందుబాటులోకి వచ్చింది. ఇది ఉపయోగించే V1 API సేవలు 29 జనవరి 2027న నిలిచిపోతాయి; అదే రోజున ఈ ప్యాకేజీకి మద్దతు కూడా ముగుస్తుంది.
+> కొత్త ప్యాకేజీకి మారేందుకు ఈ మార్గదర్శినిని అనుసరించండి: https://lingo.dev/en/docs/cli/migrate-from-v0
+
 ---
 
 ## టీమ్‌లు Lingo.dev పై లోకలైజేషన్ ఇంజిన్‌లను నిర్మిస్తాయి

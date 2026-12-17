@@ -20,6 +20,10 @@
   <a href="https://github.com/lingodotdev/lingo.dev/commits/main"><img src="https://img.shields.io/github/last-commit/lingodotdev/lingo.dev" alt="ਆਖਰੀ ਕਮਿਟ" /></a>
 </p>
 
+> [!WARNING]
+> `lingo.dev` ਐੱਨਪੀਐੱਮ ਪੈਕੇਜ ਦੀ ਵਰਤੋਂ ਦੀ ਹੁਣ ਸਿਫ਼ਾਰਸ਼ ਨਹੀਂ ਕੀਤੀ ਜਾਂਦੀ ਅਤੇ ਇਸ ਦੀ ਥਾਂ `@lingo.dev/cli` ਨੇ ਲੈ ਲਈ ਹੈ। ਇਸ ਪੈਕੇਜ ਲਈ ਸਹਾਇਤਾ 29 ਜਨਵਰੀ 2027 ਨੂੰ ਖ਼ਤਮ ਹੋ ਜਾਵੇਗੀ, ਜਦੋਂ ਇਸ ਵੱਲੋਂ ਵਰਤੀ ਜਾਂਦੀ V1 API ਬੰਦ ਕਰ ਦਿੱਤੀ ਜਾਵੇਗੀ।
+> ਨਵੇਂ ਸੰਸਕਰਣ ’ਤੇ ਜਾਣ ਲਈ ਇਸ ਮਾਰਗਦਰਸ਼ਿਕਾ ਦੀ ਪਾਲਣਾ ਕਰੋ: https://lingo.dev/en/docs/cli/migrate-from-v0
+
 ---
 
 ## ਟੀਮਾਂ Lingo.dev 'ਤੇ ਸਥਾਨਕੀਕਰਨ ਇੰਜਨ ਬਣਾਉਂਦੀਆਂ ਹਨ

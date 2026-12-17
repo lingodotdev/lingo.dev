@@ -20,6 +20,10 @@
   <a href="https://github.com/lingodotdev/lingo.dev/commits/main"><img src="https://img.shields.io/github/last-commit/lingodotdev/lingo.dev" alt="সর্বশেষ কমিট" /></a>
 </p>
 
+> [!WARNING]
+> `lingo.dev` এনপিএম প্যাকেজটি আর ব্যবহারের জন্য সুপারিশ করা হচ্ছে না; এর পরিবর্তে এসেছে `@lingo.dev/cli`। ২৯ জানুয়ারি ২০২৭ তারিখে এটির সহায়তা শেষ হবে। একই দিনে এটি যে V1 API ব্যবহার করে, সেটিও বন্ধ হয়ে যাবে।
+> স্থানান্তরের নির্দেশিকা অনুসরণ করুন: https://lingo.dev/en/docs/cli/migrate-from-v0
+
 ---
 
 ## টিমগুলো Lingo.dev-এ লোকালাইজেশন ইঞ্জিন তৈরি করে

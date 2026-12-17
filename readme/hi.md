@@ -20,6 +20,10 @@
   <a href="https://github.com/lingodotdev/lingo.dev/commits/main"><img src="https://img.shields.io/github/last-commit/lingodotdev/lingo.dev" alt="पिछला कमिट" /></a>
 </p>
 
+> [!WARNING]
+> `lingo.dev` एनपीएम पैकेज अब अप्रचलित है और इसकी जगह `@lingo.dev/cli` ने ले ली है। इसके लिए सहायता 29 जनवरी 2027 को समाप्त हो जाएगी, जब इसके इस्तेमाल में आने वाली V1 API बंद कर दी जाएगी।
+> नए पैकेज पर जाने के लिए मार्गदर्शिका का पालन करें: https://lingo.dev/en/docs/cli/migrate-from-v0
+
 ---
 
 ## टीमें Lingo.dev पर स्थानीयकरण इंजन बनाती हैं

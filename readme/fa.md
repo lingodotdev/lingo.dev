@@ -20,6 +20,10 @@
   <a href="https://github.com/lingodotdev/lingo.dev/commits/main"><img src="https://img.shields.io/github/last-commit/lingodotdev/lingo.dev" alt="آخرین commit" /></a>
 </p>
 
+> [!WARNING]
+> بستهٔ `lingo.dev` در ان‌پی‌ام منسوخ شده و `@lingo.dev/cli` جایگزین آن شده است. پشتیبانی از این بسته در ۲۹ ژانویهٔ ۲۰۲۷، هم‌زمان با توقف فعالیت نسخهٔ اول API که این بسته فراخوانی می‌کند، پایان می‌یابد.
+> راهنمای مهاجرت را دنبال کنید: https://lingo.dev/en/docs/cli/migrate-from-v0
+
 ---
 
 ## تیم‌ها روی Lingo.dev موتورهای بومی‌سازی می‌سازند

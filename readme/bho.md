@@ -20,6 +20,10 @@
   <a href="https://github.com/lingodotdev/lingo.dev/commits/main"><img src="https://img.shields.io/github/last-commit/lingodotdev/lingo.dev" alt="आखिरी कमिट" /></a>
 </p>
 
+> [!WARNING]
+> `lingo.dev` एनपीएम पैकेज के इस्तेमाल अब सुझावल नइखे जात आ एकरा जगह `@lingo.dev/cli` ले लेले बा। एकरा खातिर सहायता 29 जनवरी 2027 के बंद हो जाई, जब ई जवना V1 API के इस्तेमाल करेला, ओकरा के बंद कर दिहल जाई।
+> नया संस्करण पर जाए खातिर एह मार्गदर्शिका के पालन करीं: https://lingo.dev/en/docs/cli/migrate-from-v0
+
 ---
 
 ## टीम सभ Lingo.dev पर लोकलाइजेशन इंजन बनावेले

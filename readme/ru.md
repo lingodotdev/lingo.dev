@@ -20,6 +20,10 @@
   <a href="https://github.com/lingodotdev/lingo.dev/commits/main"><img src="https://img.shields.io/github/last-commit/lingodotdev/lingo.dev" alt="Последний коммит" /></a>
 </p>
 
+> [!WARNING]
+> Пакет npm `lingo.dev` устарел. Его заменил `@lingo.dev/cli`. Поддержка старого пакета закончится 29 января 2027 года — в этот день прекратит работу API V1, к которому он обращается.
+> Перейдите на новый пакет по руководству по миграции: https://lingo.dev/en/docs/cli/migrate-from-v0
+
 ---
 
 ## Команды создают движки локализации на Lingo.dev

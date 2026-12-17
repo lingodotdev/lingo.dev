@@ -20,6 +20,10 @@
   <a href="https://github.com/lingodotdev/lingo.dev/commits/main"><img src="https://img.shields.io/github/last-commit/lingodotdev/lingo.dev" alt="শেহতীয়া commit" /></a>
 </p>
 
+> [!WARNING]
+> `lingo.dev` npm পেকেজটো এতিয়া আৰু ব্যৱহাৰৰ পৰামৰ্শ দিয়া নহয়; ইয়াৰ ঠাইত `@lingo.dev/cli` ব্যৱহাৰ কৰক। ইয়াৰ বাবে সহায়-সমৰ্থন ২৯ জানুৱাৰী ২০২৭ তাৰিখে শেষ হ’ব, যেতিয়া ই ব্যৱহাৰ কৰা V1 API বন্ধ কৰা হ’ব।
+> স্থানান্তৰৰ নিৰ্দেশিকা অনুসৰণ কৰক: https://lingo.dev/en/docs/cli/migrate-from-v0
+
 ---
 
 ## দলসমূহে Lingo.dev-ত স্থানীয়কৰণ ইঞ্জিন তৈয়াৰ কৰে
