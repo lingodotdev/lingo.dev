@@ -20,6 +20,10 @@
   <a href="https://github.com/lingodotdev/lingo.dev/commits/main"><img src="https://img.shields.io/github/last-commit/lingodotdev/lingo.dev" alt="கடைசி commit" /></a>
 </p>
 
+> [!WARNING]
+> `lingo.dev` npm தொகுப்பு இனி பரிந்துரைக்கப்படுவதில்லை; அதற்குப் பதிலாக `@lingo.dev/cli` பயன்படுத்தப்பட வேண்டும். இத்தொகுப்பு அழைக்கும் V1 API நிறுத்தப்படும் 29 ஜனவரி 2027 அன்று, இதற்கான ஆதரவும் முடிவடையும்.
+> புதிய தொகுப்புக்கு மாறுவதற்கான வழிகாட்டியைப் பின்பற்றவும்: https://lingo.dev/en/docs/cli/migrate-from-v0
+
 ---
 
 ## குழுக்கள் Lingo.dev-ல் உள்ளூர்மயமாக்கல் இயந்திரங்களை உருவாக்குகின்றன

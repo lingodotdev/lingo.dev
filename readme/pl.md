@@ -20,6 +20,10 @@
   <a href="https://github.com/lingodotdev/lingo.dev/commits/main"><img src="https://img.shields.io/github/last-commit/lingodotdev/lingo.dev" alt="Ostatni commit" /></a>
 </p>
 
+> [!WARNING]
+> Pakiet npm `lingo.dev` jest przestarzały i został zastąpiony pakietem `@lingo.dev/cli`. Wsparcie dla niego zakończy się 29 stycznia 2027 r., wraz z wyłączeniem API V1, z którego korzysta.
+> Przeprowadź migrację zgodnie z przewodnikiem: https://lingo.dev/en/docs/cli/migrate-from-v0
+
 ---
 
 ## Zespoły budują silniki lokalizacyjne na Lingo.dev

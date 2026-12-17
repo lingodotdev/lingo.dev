@@ -20,6 +20,10 @@
   <a href="https://github.com/lingodotdev/lingo.dev/commits/main"><img src="https://img.shields.io/github/last-commit/lingodotdev/lingo.dev" alt="Último commit" /></a>
 </p>
 
+> [!WARNING]
+> El paquete npm `lingo.dev` está obsoleto y se ha sustituido por `@lingo.dev/cli`. Dejará de recibir soporte el 29 de enero de 2027, cuando se retire la API V1 a la que realiza llamadas.
+> Sigue la guía de migración: https://lingo.dev/en/docs/cli/migrate-from-v0
+
 ---
 
 ## Los equipos crean motores de localización en Lingo.dev

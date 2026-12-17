@@ -20,6 +20,10 @@
   <a href="https://github.com/lingodotdev/lingo.dev/commits/main"><img src="https://img.shields.io/github/last-commit/lingodotdev/lingo.dev" alt="آخری commit" /></a>
 </p>
 
+> [!WARNING]
+> `lingo.dev` این پی ایم پیکیج اب متروک ہے اور اس کی جگہ `@lingo.dev/cli` نے لے لی ہے۔ اس کی معاونت ۲۹ جنوری ۲۰۲۷ کو ختم ہو جائے گی، جب اس کے زیرِ استعمال V1 API کو بند کر دیا جائے گا۔
+> منتقلی کے لیے رہنما ہدایات پر عمل کریں: https://lingo.dev/en/docs/cli/migrate-from-v0
+
 ---
 
 ## ٹیمیں Lingo.dev پر مقامیانے کے انجن بناتی ہیں

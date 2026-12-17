@@ -20,6 +20,10 @@
   <a href="https://github.com/lingodotdev/lingo.dev/commits/main"><img src="https://img.shields.io/github/last-commit/lingodotdev/lingo.dev" alt="Son commit" /></a>
 </p>
 
+> [!WARNING]
+> `lingo.dev` npm paketi kullanımdan kaldırıldı ve yerini `@lingo.dev/cli` aldı. Paketin kullandığı V1 API'nin hizmetten kaldırılacağı 29 Ocak 2027 tarihinde bu pakete verilen destek de sona erecek.
+> Geçiş kılavuzunu izleyin: https://lingo.dev/en/docs/cli/migrate-from-v0
+
 ---
 
 ## Ekipler yerelleştirme motorlarını Lingo.dev üzerinde kuruyor

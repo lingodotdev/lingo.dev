@@ -20,6 +20,10 @@
   <a href="https://github.com/lingodotdev/lingo.dev/commits/main"><img src="https://img.shields.io/github/last-commit/lingodotdev/lingo.dev" alt="Last commit" /></a>
 </p>
 
+> [!WARNING]
+> The `lingo.dev` npm package is deprecated and replaced by `@lingo.dev/cli`. Support for it ends on 29 January 2027, when the V1 API it calls stops.
+> Follow the migration guide: https://lingo.dev/en/docs/cli/migrate-from-v0
+
 ---
 
 ## Teams build localization engines on Lingo.dev

@@ -20,6 +20,10 @@
   <a href="https://github.com/lingodotdev/lingo.dev/commits/main"><img src="https://img.shields.io/github/last-commit/lingodotdev/lingo.dev" alt="අවසන් commit" /></a>
 </p>
 
+> [!WARNING]
+> `lingo.dev` npm පැකේජය තවදුරටත් භාවිතයට නිර්දේශ නොකරන අතර, ඒ වෙනුවට දැන් `@lingo.dev/cli` භාවිත කළ යුතුය. එම පැකේජය ඇමතුම් යවන V1 API සේවාව නවතා දමන 2027 ජනවාරි 29 වැනිදා එම පැකේජය සඳහා සහාය ද අවසන් වේ.
+> නව පැකේජයට මාරු වීමේ මාර්ගෝපදේශය අනුගමනය කරන්න: https://lingo.dev/en/docs/cli/migrate-from-v0
+
 ---
 
 ## කණ්ඩායම් Lingo.dev මත ස්ථානීයකරණ එන්ජින් ගොඩනඟයි

@@ -20,6 +20,10 @@
   <a href="https://github.com/lingodotdev/lingo.dev/commits/main"><img src="https://img.shields.io/github/last-commit/lingodotdev/lingo.dev" alt="Letzter Commit" /></a>
 </p>
 
+> [!WARNING]
+> Das `lingo.dev`-npm-Paket ist veraltet und wurde durch `@lingo.dev/cli` ersetzt. Der Support dafür endet am 29. Januar 2027, wenn die von ihm aufgerufene V1-API eingestellt wird.
+> Folgen Sie dem Migrationsleitfaden: https://lingo.dev/en/docs/cli/migrate-from-v0
+
 ---
 
 ## Teams entwickeln Lokalisierungs-Engines auf Lingo.dev

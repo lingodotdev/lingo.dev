@@ -20,6 +20,10 @@
   <a href="https://github.com/lingodotdev/lingo.dev/commits/main"><img src="https://img.shields.io/github/last-commit/lingodotdev/lingo.dev" alt="છેલ્લો કમિટ" /></a>
 </p>
 
+> [!WARNING]
+> `lingo.dev` npm પૅકેજનો ઉપયોગ હવે ભલામણપાત્ર નથી અને તેના સ્થાને `@lingo.dev/cli` ઉપલબ્ધ છે. તે જે V1 APIને કૉલ કરે છે તે 29 જાન્યુઆરી 2027ના રોજ બંધ થશે અને તે જ દિવસે આ પૅકેજ માટેનો સપોર્ટ પણ સમાપ્ત થશે.
+> સ્થળાંતર માટેની માર્ગદર્શિકાને અનુસરો: https://lingo.dev/en/docs/cli/migrate-from-v0
+
 ---
 
 ## ટીમો Lingo.dev પર લોકલાઇઝેશન એન્જિન બનાવે છે

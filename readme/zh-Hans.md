@@ -20,6 +20,10 @@
   <a href="https://github.com/lingodotdev/lingo.dev/commits/main"><img src="https://img.shields.io/github/last-commit/lingodotdev/lingo.dev" alt="最近一次提交" /></a>
 </p>
 
+> [!WARNING]
+> npm 包 `lingo.dev` 已弃用，现已由 `@lingo.dev/cli` 取代。该包的支持将于 2027 年 1 月 29 日结束，届时它调用的 V1 API 也将停止服务。
+> 请参阅迁移指南： https://lingo.dev/en/docs/cli/migrate-from-v0
+
 ---
 
 ## 团队都在 Lingo.dev 上构建本地化引擎

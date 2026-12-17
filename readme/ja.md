@@ -20,6 +20,10 @@
   <a href="https://github.com/lingodotdev/lingo.dev/commits/main"><img src="https://img.shields.io/github/last-commit/lingodotdev/lingo.dev" alt="最終コミット" /></a>
 </p>
 
+> [!WARNING]
+> `lingo.dev` npmパッケージは非推奨となり、`@lingo.dev/cli`に置き換えられました。サポートは2027年1月29日に終了し、同日、このパッケージが呼び出すV1 APIも廃止されます。
+> 移行ガイドに従ってください： https://lingo.dev/en/docs/cli/migrate-from-v0
+
 ---
 
 ## チームは Lingo.dev 上でローカライゼーションエンジンを構築します

@@ -20,6 +20,10 @@
   <a href="https://github.com/lingodotdev/lingo.dev/commits/main"><img src="https://img.shields.io/github/last-commit/lingodotdev/lingo.dev" alt="הקומיט האחרון" /></a>
 </p>
 
+> [!WARNING]
+> חבילת ה־npm בשם `lingo.dev` הוצאה משימוש והוחלפה ב־`@lingo.dev/cli`. התמיכה בה תסתיים ב־29 בינואר 2027, עם הפסקת פעילותו של ממשק ה־API בגרסה V1 שאליו היא פונה.
+> למעבר לחבילה החדשה, פעלו לפי המדריך: https://lingo.dev/en/docs/cli/migrate-from-v0
+
 ---
 
 ## צוותים בונים מנועי לוקליזציה על גבי Lingo.dev
