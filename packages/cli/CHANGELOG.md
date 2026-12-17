@@ -1,5 +1,11 @@
 # lingo.dev
 
+## 0.138.17
+
+### Patch Changes
+
+- [#2286](https://github.com/lingodotdev/lingo.dev/pull/2286) [`6f3adf7`](https://github.com/lingodotdev/lingo.dev/commit/6f3adf7a66dec013e9f820bf295877a4f4d01332) Thanks [@qtrgq](https://github.com/qtrgq)! - The README marks the package as deprecated in favor of @lingo.dev/cli, says support ends on 29 January 2027, and links the migration guide.
+
 ## 0.138.16
 
 ### Patch Changes
