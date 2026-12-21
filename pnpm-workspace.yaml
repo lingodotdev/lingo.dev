@@ -26,7 +26,7 @@ overrides:
   lodash-es: ">=4.18.0 <5"
   axios: ">=1.20.0 <2"
   browserslist: ">=4.28.8 <5"
-  vite: ">=7.3.7 <8"
+  vite: ">=7.3.8 <8"
   "@xmldom/xmldom@>=0.8 <0.8.15": 0.8.15
   form-data: ">=4.0.6 <5"
   follow-redirects: ">=1.16.2 <2"
@@ -60,6 +60,9 @@ overrides:
   source-map-js: ">=1.2.2 <2"
   vue: ">=3.5.42 <4"
   argparse@<2: 2.0.1
+  semver@>=6 <6.3.2: 6.3.2
+  semver@>=7 <7.8.6: 7.8.6
+  css-what@<8.1.0: 8.1.0
   "@directus/extensions>zod": 4.6.6
 engineStrict: true
 allowBuilds:
