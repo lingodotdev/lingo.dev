@@ -1,4 +1,4 @@
-import plist from "plist";
+import * as plist from "plist";
 import { ILoader } from "./_types";
 import { createLoader } from "./_utils";
 import { CLIError } from "../utils/errors";
