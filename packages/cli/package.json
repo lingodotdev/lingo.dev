@@ -122,7 +122,7 @@
     "inquirer": "12.6.0",
     "interactive-commander": "0.5.194",
     "is-url": "1.2.4",
-    "jsdom": "25.0.1",
+    "jsdom": "27.3.0",
     "json5": "2.2.3",
     "jsonc-parser": "3.3.1",
     "jsonrepair": "3.13.1",
