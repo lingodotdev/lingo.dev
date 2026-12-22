@@ -1,5 +1,11 @@
 # lingo.dev
 
+## 0.138.19
+
+### Patch Changes
+
+- [#2295](https://github.com/lingodotdev/lingo.dev/pull/2295) [`5ac3828`](https://github.com/lingodotdev/lingo.dev/commit/5ac38283f4dd2ad20eeb65376c3ec6b35d84d37b) Thanks [@qtrgq](https://github.com/qtrgq)! - Upgrade plist to 5.0.1 to fix GHSA-rwwr-mcmf-whxp (uncontrolled recursion in the binary property-list parser).
+
 ## 0.138.18
 
 ### Patch Changes
