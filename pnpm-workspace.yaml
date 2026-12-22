@@ -60,6 +60,7 @@ overrides:
   source-map-js: ">=1.2.2 <2"
   vue: ">=3.5.42 <4"
   argparse@<2: 2.0.1
+  parse5@>=7 <8.1.1: 8.1.1
   semver@>=6 <6.3.2: 6.3.2
   semver@>=7 <7.8.6: 7.8.6
   css-what@<8.1.0: 8.1.0
